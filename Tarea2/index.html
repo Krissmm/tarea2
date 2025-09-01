@@ -1,0 +1,161 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" type="text/css" href="estilo.css"/>
+    <title>Operaciones Binarias con Glassmorphism</title>
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="container">
+        <form class="glass-form" id="Lab2" name="operaciones">
+            <h2>Operaciones básicas en binario</h2>
+            
+            <div id="errorMensaje" class="error"></div>
+            
+            <div class="input-group">
+                <label for="primerBin">Primer número: </label> 
+                <input type="text" id="primerBin" name="operaciones" autofocus placeholder=" ">
+            </div>
+            
+            <div class="input-group">
+                <label for="segundoBin">Segundo número:</label>
+                <input type="text" id="segundoBin" name="operaciones" placeholder=" ">
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-secondary" onclick="limpiar(); return false;">Limpiar</button> 
+                <button class="btn-primary" type="button" onclick="suma();">Sumar</button>
+                <button class="btn-primary" type="button" onclick="resta();">Restar</button>
+                <button class="btn-primary" type="button" onclick="multiplicacion();">Multiplicar</button>
+                <button class="btn-primary" type="button" onclick="division();">Dividir</button>
+            </div>
+            
+            <div class="result-section">
+                <p>Resultado: <output id="resultado"></output></p>
+            </div>
+        </form>
+
+    </div>
+
+    <script>
+        function limpiar(){
+            document.getElementById('Lab2').reset();
+            document.getElementById('resultado').textContent = '';
+            document.getElementById('errorMensaje').style.display = 'none';
+        }
+
+        function obtenerValores() {
+            const primerBin = document.getElementById('primerBin').value;
+            const segundoBin = document.getElementById('segundoBin').value;
+            return { primerBin, segundoBin };
+        }
+
+        function suma(){
+            try {
+                const {primerBin, segundoBin} = obtenerValores();
+
+                if (!/^[01]+$/.test(primerBin) || !/^[01]+$/.test(segundoBin)) {
+                    throw new Error("Solo se permite ingreso de números binarios (0 y 1)");
+                }
+
+                const pBinConver = BigInt(`0b${primerBin}`);
+                const sBinConver = BigInt(`0b${segundoBin}`);
+
+                const suma = pBinConver + sBinConver;
+
+                mostrarResultado(suma.toString(2));
+            } catch (error) {
+                mostrarError(error.message);
+            }
+        }
+
+        function resta(){
+            try {
+                const {primerBin, segundoBin} = obtenerValores();
+
+                if (!/^[01]+$/.test(primerBin) || !/^[01]+$/.test(segundoBin)) {
+                    throw new Error("Solo se permite ingreso de números binarios (0 y 1)");
+                }
+
+                const pBinConver = BigInt(`0b${primerBin}`);
+                const sBinConver = BigInt(`0b${segundoBin}`);
+
+                // Verificar que el resultado no sea negativo
+                if (sBinConver > pBinConver) {
+                    throw new Error("El resultado no puede ser negativo");
+                }
+
+                const restar = pBinConver - sBinConver;
+
+                mostrarResultado(restar.toString(2));
+            } catch (error) {
+                mostrarError(error.message);
+            }
+        }
+
+        function multiplicacion() {
+            try {
+                const {primerBin, segundoBin} = obtenerValores();
+
+                if (!/^[01]+$/.test(primerBin) || !/^[01]+$/.test(segundoBin)) {
+                    throw new Error("Solo se permite ingreso de números binarios (0 y 1)");
+                }
+
+                const pBinConver = BigInt(`0b${primerBin}`);
+                const sBinConver = BigInt(`0b${segundoBin}`);
+
+                const multiplicar = pBinConver * sBinConver;
+
+                mostrarResultado(multiplicar.toString(2));
+            } catch (error) {
+                mostrarError(error.message);
+            }
+        }
+
+        function division() {
+            try {
+                const {primerBin, segundoBin} = obtenerValores();
+
+                if (!/^[01]+$/.test(primerBin) || !/^[01]+$/.test(segundoBin)) {
+                    throw new Error("Solo se permite ingreso de números binarios (0 y 1)");
+                }
+
+                const pBinConver = BigInt(`0b${primerBin}`);
+                const sBinConver = BigInt(`0b${segundoBin}`);
+
+                if (sBinConver === 0n) {
+                    throw new Error("No se permite la división entre cero");
+                }
+
+                const dividir = pBinConver / sBinConver;
+
+                mostrarResultado(dividir.toString(2));
+            } catch (error) {
+                mostrarError(error.message);
+            }
+        }
+
+        function mostrarResultado(resultado) {
+            document.getElementById('resultado').textContent = resultado;
+            document.getElementById('errorMensaje').style.display = 'none';
+        }
+
+        function mostrarError(mensaje) {
+            const errorElem = document.getElementById('errorMensaje');
+            errorElem.textContent = mensaje;
+            errorElem.style.display = 'block';
+
+            // Ocultar el mensaje de error después de 5 segundos
+            setTimeout(() => {
+                errorElem.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
